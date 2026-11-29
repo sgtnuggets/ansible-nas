@@ -137,7 +137,9 @@ scrape_configs:
       - targets:
         - "{{ hostvars['streamweaver']['host_ip'] }}:9617"
 
+{% if inventory_hostname == "streamweaver" %}
   - job_name: 'scraparr'
     static_configs:
       - targets:
         - "{{ hostvars['streamweaver']['host_ip'] }}:7100"
+{% endif %}
