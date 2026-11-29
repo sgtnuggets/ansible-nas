@@ -53,12 +53,13 @@ local_dns:
 logging_stack_enabled: false
 stats_enabled: true
 stats_master: false
+stats_scraparr_exporter_enabled: false
+stats_internet_speed_test_enabled: false
 minio_enabled: false
 loki_enabled: false
 promtail_enabled: true
 ddwrt_enabled: false
 speedtest_enabled: false
-stats_internet_speed_test_enabled: false
 dashy_enabled: false
 organizr_enabled: true
 portainer_enabled: true
