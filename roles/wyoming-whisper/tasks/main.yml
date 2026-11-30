@@ -22,9 +22,7 @@
           BEAM_SIZE: "5"
         command: "--model {{ wyoming_whisper_model }} --language {{ wyoming_whisper_language }} --hass-api {{ wyoming_whisper_hass_api }} --hass-token {{ wyoming_whisper_hass_token }}"
         restart_policy: unless-stopped
-
-
-  when: wyoming_whisper_enabled is true
+  when: wyoming-whisper_enabled is true
 
 - name: Stop Wyoming Whisper
   block:
@@ -32,4 +30,4 @@
       community.docker.docker_container:
         name: "{{ wyoming_whisper_container_name }}"
         state: absent
-  when: wyoming_whisper_enabled is false
+  when: wyoming-whisper_enabled is false
