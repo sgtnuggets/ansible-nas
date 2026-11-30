@@ -518,6 +518,10 @@
       tags:
         - wireguard
 
+    - role: wyoming-whisper
+      tags:
+        - wyoming-whisper
+
     # - role: wireshark
     #   tags:
     #     - wireshark

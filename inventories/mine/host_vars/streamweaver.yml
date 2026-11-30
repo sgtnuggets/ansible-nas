@@ -76,7 +76,7 @@ slskd_enabled: true
 homepage_enabled: true
 firefly_enabled: true
 llm_enabled: true
-
+wyoming_whisper_enabled: true
 
 # Media Streaming
 plex_enabled: true
