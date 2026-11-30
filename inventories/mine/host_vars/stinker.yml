@@ -89,6 +89,7 @@ wireguard_enabled: true
 esphome_fleet_server_enabled: true
 music_assistant_alexa_enabled: true
 llm_enabled: false
+wyoming_whisper_enabled: false
 
 
 ## Disabled Stuff
