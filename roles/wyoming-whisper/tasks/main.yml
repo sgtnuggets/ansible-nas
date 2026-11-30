@@ -1,8 +1,35 @@
-wyoming_whisper_container_name: "wyoming-whisper"
-wyoming_whisper_image: "rhasspy/wyoming-whisper:latest"
-wyoming_whisper_port: "10300"
-wyoming_whisper_data_directory: "{{ docker_home }}/wyoming/whisper-data"
-wyoming_whisper_model: "small"
-wyoming_whisper_language: "en"
-wyoming_whisper_hass_api: "http://192.168.1.2:8123/api"
-wyoming_whisper_hass_token: "{{ hass_token_wyoming }}"
+---
+- name: Wyoming Whisper
+  block:
+
+    - name: Create Wyoming directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      loop:
+        - "{{ wyoming_whisper_data_directory }}"
+
+    - name: Wyoming Whisper Docker Container
+      community.docker.docker_container:
+        name: "{{ wyoming_whisper_container_name }}"
+        image: "{{ wyoming_whisper_image }}"
+        pull: true
+        ports:
+          - "{{ wyoming_whisper_port }}:10300"
+        volumes:
+          - "{{ wyoming_whisper_data_directory }}:/data:rw"
+        environment:
+          BEAM_SIZE: "5"
+        command: "--model {{ wyoming_whisper_model }} --language {{ wyoming_whisper_language }} --hass-api {{ wyoming_whisper_hass_api }} --hass-token {{ wyoming_whisper_hass_token }}"
+        restart_policy: unless-stopped
+
+
+  when: wyoming_whisper_enabled is true
+
+- name: Stop Wyoming Whisper
+  block:
+    - name: Stop Wyoming Whisper
+      community.docker.docker_container:
+        name: "{{ wyoming_whisper_container_name }}"
+        state: absent
+  when: wyoming_whisper_enabled is false
