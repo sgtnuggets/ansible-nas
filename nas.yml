@@ -520,7 +520,7 @@
 
     - role: wyoming-whisper
       tags:
-        - wyoming-whisper
+        - wyoming_whisper
 
     # - role: wireshark
     #   tags:

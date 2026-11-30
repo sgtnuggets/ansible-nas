@@ -1,5 +1,5 @@
 ---
-wyoming-whisper_enabled: false
+wyoming_whisper_enabled: false
 wyoming_whisper_container_name: "wyoming-whisper"
 wyoming_whisper_image: "rhasspy/wyoming-whisper:latest"
 wyoming_whisper_port: "10300"
