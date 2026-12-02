@@ -52,6 +52,7 @@
           OVERRIDE_DNS_1: "192.168.1.2"
           OVERRIDE_DNS_2: "45.90.28.231"
           LOG_TO_STDOUT: "true"
+          HEALTH_CHECK_HOST: "google.com"
         dns_servers: # I don't think this works
           - "192.168.1.2"
           - "192.168.1.1"
