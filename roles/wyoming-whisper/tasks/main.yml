@@ -19,7 +19,7 @@
           - "{{ wyoming_whisper_data_directory }}:/data:rw"
         env:
           BEAM_SIZE: "5"
-        command: "--model {{ wyoming_whisper_model }} --language {{ wyoming_whisper_language }} --hass-api {{ wyoming_whisper_hass_api }} --hass-token {{ wyoming_whisper_hass_token }} --beam-size 5 --sherpa-streaming --stt-library sherpa"
+        command: "--model {{ wyoming_whisper_model }} --language {{ wyoming_whisper_language }} --hass-api {{ wyoming_whisper_hass_api }} --hass-token {{ wyoming_whisper_hass_token }} --beam-size 5" # --sherpa-streaming --stt-library sherpa
         restart_policy: unless-stopped
   when: wyoming_whisper_enabled is true
 
