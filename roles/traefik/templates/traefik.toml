@@ -15,6 +15,7 @@
           main = "{{ ansible_nas_domain }}"
           sans = [
             "*.{{ ansible_nas_domain }}"
+            "stinker"
           ]
 
   [entryPoints.traefik]
