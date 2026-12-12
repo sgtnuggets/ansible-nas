@@ -53,7 +53,7 @@
           HF_TOKEN: "{{ hf_token }}"
 
         restart_policy: always
-  when: open_webui_enabled | default(true)
+  when: open_webui_enabled | default(false)
 
 - name: Stop Open WebUI
   block:

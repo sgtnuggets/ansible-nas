@@ -75,7 +75,8 @@ wireguard_enabled: true
 slskd_enabled: true
 homepage_enabled: true
 firefly_enabled: true
-llm_enabled: true
+llm_enabled: false
+open_webui_enabled: false
 wyoming_whisper_enabled: true
 
 # Media Streaming
@@ -105,7 +106,7 @@ dashy_enabled: false
 orb_enabled: false
 grocy_enabled: false
 bitwarden_enabled: false
-calibre_enable: false
+calibre_enabled: false
 readarr_enabled: false
 ombi_enabled: false
 jackett_enabled: false
