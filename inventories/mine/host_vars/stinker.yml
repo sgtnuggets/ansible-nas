@@ -63,7 +63,7 @@ speedtest_enabled: false
 dashy_enabled: false
 organizr_enabled: true
 portainer_enabled: true
-esphome_enabled: true
+esphome_enabled: false
 homeassistant_enabled: true
 mosquitto_enabled: false
 WOL_enabled: false
