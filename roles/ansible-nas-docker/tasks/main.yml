@@ -5,12 +5,16 @@
     state: present
   register: result
   until: result is succeeded
+  tags:
+    - always
 
 - name: Install Docker SDK for Python
   ansible.builtin.pip:
     name: "docker>=7.1.0"
     state: present
     break_system_packages: true
+  tags:
+    - always
 
 - name: Create Docker home directory
   ansible.builtin.file:
