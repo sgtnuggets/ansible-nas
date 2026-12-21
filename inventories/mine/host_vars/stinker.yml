@@ -87,7 +87,7 @@ transmission_with_openvpn_enabled: false
 bitwarden_enabled: true
 wireguard_enabled: true
 esphome_fleet_server_enabled: true
-music_assistant_alexa_enabled: true
+music_assistant_alexa_enabled: false
 llm_enabled: false
 open_webui_enabled: false
 wyoming_whisper_enabled: false
