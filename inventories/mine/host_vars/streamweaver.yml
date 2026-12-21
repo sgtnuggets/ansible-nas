@@ -83,6 +83,7 @@ wyoming_whisper_enabled: true
 plex_enabled: true
 plex_memory_override: "4g"
 plex_port_override: "32400"
+silo_enabled: true
 
 
 # Infra Monitoring

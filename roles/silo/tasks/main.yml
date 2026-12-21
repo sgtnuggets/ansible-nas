@@ -1,0 +1,52 @@
+---
+- name: Start Silo
+  block:
+    - name: Create Silo Directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - "{{ silo_config_directory }}"
+        # - "{{ silo_transcode_directory }}"
+        - "{{ silo_download_artifacts_directory }}"
+
+    - name: Create Silo Docker Container
+      community.docker.docker_container:
+        name: "{{ silo_container_name }}"
+        image: "{{ silo_image_name }}:{{ silo_image_version }}"
+        pull: true
+        volumes:
+          - "{{ silo_config_directory }}:/config:rw"
+          - "{{ silo_media_directory }}:/mnt/media:ro"
+          - "{{ silo_transcode_directory }}:/tmp/silo-transcode:rw"
+          - "{{ silo_download_artifacts_directory }}:/tmp/silo-download-artifacts:rw"
+        ports:
+          - "{{ silo_port }}:8080"
+          # - "{{ silo_jellyfin_port }}:8096"
+          - "{{ silo_abs_port }}:13378"
+        capabilities:
+          - NET_ADMIN
+        devices: "{{ silo_devices | default(omit) }}"
+        env:
+          PORT: "8080"
+          JF_PORT: "8096"
+          ABS_PORT: "13378"
+          ENABLE_REDIS: "{{ silo_enable_redis }}"
+        restart_policy: unless-stopped
+        stop_timeout: 120
+        labels:
+          traefik.enable: "{{ silo_available_externally | string }}"
+          traefik.http.routers.silo.rule: "Host(`{{ silo_hostname }}.{{ ansible_nas_domain }}`)"
+          traefik.http.routers.silo.tls.certresolver: "letsencrypt"
+          traefik.http.routers.silo.tls.domains[0].main: "{{ ansible_nas_domain }}"
+          traefik.http.routers.silo.tls.domains[0].sans: "*.{{ ansible_nas_domain }}"
+          traefik.http.services.silo.loadbalancer.server.port: "8080"
+  when: silo_enabled is true
+
+- name: Stop Silo
+  block:
+    - name: Stop Silo
+      community.docker.docker_container:
+        name: "{{ silo_container_name }}"
+        state: absent
+  when: silo_enabled is false

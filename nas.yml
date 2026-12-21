@@ -438,13 +438,17 @@
     #   tags:
     #     - sickchill
 
-    - role: sonarr
+    - role: silo
       tags:
-        - sonarr
+        - silo
 
     - role: slskd
       tags:
         - slskd
+
+    - role: sonarr
+      tags:
+        - sonarr
 
     # - role: speedtest-tracker
     #   tags:

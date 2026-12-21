@@ -1,0 +1,25 @@
+---
+silo_enabled: false
+silo_available_externally: false
+
+# directories
+silo_config_directory: "{{ docker_home }}/silo/config"
+silo_transcode_directory: "/dev/shm/silo/transcode"
+silo_download_artifacts_directory: "{{ docker_home }}/silo/download-artifacts"
+silo_media_directory: "{{ samba_shares_root }}"
+
+# network
+silo_hostname: "silo"
+silo_port: "8090"
+silo_jellyfin_port: "8096"
+silo_abs_port: "13378"
+
+# docker
+silo_container_name: "silo"
+silo_image_name: "ghcr.io/silo-server/silo-server"
+silo_image_version: "latest"
+silo_enable_redis: "true"
+
+# Device mappings for the docker container. E.g. to enable hardware transcoding:
+# silo_devices:
+#   - "/dev/dri:/dev/dri"
