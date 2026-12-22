@@ -36,7 +36,7 @@ stats_telegraf_container_name: "stats-telegraf"
 stats_telegraf_image_name: "telegraf"
 stats_telegraf_image_version: "latest"
 stats_smartctl_container_name: "stats-smartctl"
-stats_smartctl_docker_image_name: "matusnovak/prometheus-smartctl"
+stats_smartctl_docker_image_name: "prometheuscommunity/smartctl-exporter" # matusnovak/prometheus-smartctl
 stats_smartctl_docker_image_version: "latest"
 stats_speedtest_container_name: "stats-speedtest"
 stats_speedtest_docker_image_name: "miguelndecarvalho/speedtest-exporter"

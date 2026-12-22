@@ -8,7 +8,7 @@
         pull: true
         privileged: true
         ports:
-          - "{{ stats_prometheus_smartctl_port }}:9902"
+          - "{{ stats_prometheus_smartctl_port }}:9633"
         restart_policy: unless-stopped
         memory: "{{ stats_prometheus_smartctl_memory }}"
 
@@ -66,10 +66,10 @@
           - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         restart_policy: unless-stopped
         etc_hosts:
-          streamweaver: "192.168.1.5"
-          prowlarr: "192.168.1.5"
-          radarr: "192.168.1.5"
-          sonarr: "192.168.1.5"
+          streamweaver: "{{ hostvars['streamweaver']['host_ip'] }}"
+          prowlarr: "{{ hostvars['streamweaver']['host_ip'] }}"
+          radarr: "{{ hostvars['streamweaver']['host_ip'] }}"
+          sonarr: "{{ hostvars['streamweaver']['host_ip'] }}"
       when: stats_scraparr_exporter_enabled
 
   when: stats_enabled is true
