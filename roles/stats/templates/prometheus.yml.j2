@@ -44,12 +44,12 @@ scrape_configs:
       - targets: [
                     "{{ hostvars['stinker']['host_ip'] }}:8083"
                  ]
-  - job_name: pingularity
-    scrape_interval: 360s
-    static_configs:
-      - targets: [
-                    "{{ hostvars['stinker']['host_ip'] }}:9000"   # the host running Pingularity
-                 ]
+  # - job_name: pingularity
+  #   scrape_interval: 360s
+  #   static_configs:
+  #     - targets: [
+  #                   "{{ hostvars['stinker']['host_ip'] }}:9000"   # the host running Pingularity
+  #                ]
   # - job_name: 'snmp'
   #   static_configs:
   #     - targets:
@@ -137,9 +137,9 @@ scrape_configs:
       - targets:
         - "{{ hostvars['streamweaver']['host_ip'] }}:9617"
 
-{% if inventory_hostname == "streamweaver" %}
-  - job_name: 'scraparr'
-    static_configs:
-      - targets:
-        - "{{ hostvars['streamweaver']['host_ip'] }}:7100"
-{% endif %}
+# {% if inventory_hostname == "streamweaver" %}
+#   - job_name: 'scraparr'
+#     static_configs:
+#       - targets:
+#         - "{{ hostvars['streamweaver']['host_ip'] }}:7100"
+# {% endif %}
