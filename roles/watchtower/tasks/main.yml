@@ -8,6 +8,7 @@
         pull: true
         volumes:
           - "/var/run/docker.sock:/var/run/docker.sock"
+          - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         env:
           TZ: "{{ ansible_nas_timezone }}"
           WATCHTOWER_CLEANUP: "true"

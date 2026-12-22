@@ -18,6 +18,7 @@
           - "{{ homeassistant_data_directory }}/config:/config:rw"
           - "/dev:/dev"
           - "/run/dbus:/run/dbus:ro"
+          - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         network_mode: host
         restart_policy: unless-stopped
         env:

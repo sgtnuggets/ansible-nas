@@ -17,6 +17,7 @@
           - "{{ sabnzbd_data_directory }}:/config:rw"
           - "{{ sabnzbd_downloads_directory }}:/downloads"
           - "{{ sabnzbd_incomplete_directory }}:/incomplete-downloads"
+          - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         ports:
           - "{{ sabnzbd_port }}:8080"
         env:
