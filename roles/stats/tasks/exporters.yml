@@ -65,6 +65,11 @@
           - "{{ docker_home }}/stats/scraparr/config.yaml:/app/src/scraparr/config/config.yaml:ro"
           - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         restart_policy: unless-stopped
+        etc_hosts:
+          streamweaver: "192.168.1.5"
+          prowlarr: "192.168.1.5"
+          radarr: "192.168.1.5"
+          sonarr: "192.168.1.5"
       when: stats_scraparr_exporter_enabled
 
   when: stats_enabled is true
