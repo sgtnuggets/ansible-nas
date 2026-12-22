@@ -22,7 +22,7 @@ scrape_configs:
     static_configs:
       - targets:
         - "localhost:{{ stats_prometheus_port }}"
-        - "{{ hostvars['stinker']['host_ip'] }}:{{ stats_prometheus_port }}"
+        # - "{{ hostvars['stinker']['host_ip'] }}:{{ stats_prometheus_port }}"
         - "{{ hostvars['streamweaver']['host_ip'] }}:{{ stats_prometheus_port }}"
 
   - job_name: "telegraf"
