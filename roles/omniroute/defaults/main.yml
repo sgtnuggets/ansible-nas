@@ -10,6 +10,6 @@ omniroute_stop_timeout: 40
 
 # Volumes and Ports
 omniroute_volumes:
-  - "{{ docker_home }}/omniroute-data:/app/data"
+  - "{{ docker_home }}/omniroute:/app/data"
 omniroute_ports:
   - "20128:20128"
