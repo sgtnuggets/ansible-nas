@@ -1,0 +1,22 @@
+---
+- name: Ensure omniRoute container is running
+  block:
+    - name: Create OmniRoute Docker Container
+      community.docker.docker_container:
+        name: "{{ omniroute_container_name }}"
+        image: "{{ omniroute_image_name }}:{{ omniroute_image_version }}"
+        pull: true
+        volumes: "{{ omniroute_volumes }}"
+        ports: "{{ omniroute_ports }}"
+        restart_policy: "{{ omniroute_restart_policy }}"
+        stop_timeout: "{{ omniroute_stop_timeout }}"
+        state: started
+  when: omniroute_enabled is true
+
+- name: Stop OmniRoute Container
+  block:
+    - name: Stop OmniRoute
+      community.docker.docker_container:
+        name: "{{ omniroute_container_name }}"
+        state: absent
+  when: omniroute_enabled is false

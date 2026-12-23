@@ -78,6 +78,7 @@ firefly_enabled: true
 llm_enabled: false
 open_webui_enabled: false
 wyoming_whisper_enabled: true
+omniroute_enabled: true
 
 # Media Streaming
 plex_enabled: true

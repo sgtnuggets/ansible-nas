@@ -257,7 +257,7 @@
     - role: lidarr
       tags:
         - lidarr
- 
+
     - role: llm
       tags:
         - llm
@@ -361,6 +361,10 @@
     # - role: openhab
     #   tags:
     #     - openhab
+
+    - role: omniroute
+      tags:
+        - omniroute
 
     - role: orb
       tags:
