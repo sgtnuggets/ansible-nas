@@ -3,13 +3,13 @@ omniroute_enabled: true
 
 # Container Configuration
 omniroute_container_name: "omniroute"
-omniroute_image_name: "diegosouzapw/omniroute"
+omniroute_image_name: "cheaperinference/omniroute"
 omniroute_image_version: "latest"
 omniroute_restart_policy: "unless-stopped"
 omniroute_stop_timeout: 40
 
 # Volumes and Ports
 omniroute_volumes:
-  - omniroute-data:/app/data
+  - "{{ docker_home }}/omniroute-data:/app/data"
 omniroute_ports:
   - "20128:20128"
