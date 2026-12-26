@@ -33,6 +33,7 @@
           - "{{ stats_prometheus_config_directory }}/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
           - "{{ stats_prometheus_data_directory }}:/prometheus:rw"
           - "/etc/timezone:/etc/timezone:ro"
+          - "/{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         ports:
           - "{{ stats_prometheus_port }}:9090"
         restart_policy: unless-stopped
