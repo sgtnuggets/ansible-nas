@@ -39,6 +39,7 @@
           - "{{ stats_grafana_data_directory }}:/var/lib/grafana:rw"
           - "{{ stats_grafana_config_directory }}/provisioning:/etc/grafana/provisioning:ro"
           - "{{ stats_grafana_config_directory }}/dashboards:/etc/dashboards:ro"
+          - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
         ports:
           - "{{ stats_grafana_port }}:3000"
         env:
