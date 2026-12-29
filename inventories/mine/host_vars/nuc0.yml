@@ -66,7 +66,6 @@ plex_enabled: true
 plex_memory_override: "8g"
 plex_port_override: "32403"
 readarr_enabled: false
-overseerr_enabled: false
 ombi_enabled: false
 transmission_with_openvpn_enabled: true
 radarr_enabled: false

@@ -97,7 +97,6 @@ wyoming_whisper_enabled: false
 orb_enabled: false
 duplicacy_enabled: false
 netdata_enabled: false
-overseerr_enabled: false
 ombi_enabled: false
 plex_enabled: false
 airsonic_enabled: false

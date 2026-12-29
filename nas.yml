@@ -374,10 +374,6 @@
       tags:
         - organizr
 
-    - role: overseerr
-      tags:
-        - overseerr
-
     # - role: paperless_ng
     #   tags:
     #     - paperless_ng

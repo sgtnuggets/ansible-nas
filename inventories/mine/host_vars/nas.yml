@@ -65,7 +65,6 @@ duplicacy_enabled: false
 netdata_enabled: false
 plex_enabled: true
 readarr_enabled: false
-overseerr_enabled: false
 ombi_enabled: false
 transmission_with_openvpn_enabled: true
 
