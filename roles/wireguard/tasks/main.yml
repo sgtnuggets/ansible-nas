@@ -7,7 +7,6 @@
         image: "ghcr.io/wg-easy/wg-easy:15"
         pull: true
         volumes:
-          # - "{{ docker_home }}/wireguard-server/config:/config"
           - "{{ docker_home }}/wireguard:/etc/wireguard"
           - "/lib/modules:/lib/modules:ro"
           - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
