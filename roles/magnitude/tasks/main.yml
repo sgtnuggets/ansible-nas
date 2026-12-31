@@ -24,8 +24,8 @@
         pull: true
         devices:
           - /dev/dri
-        group_add:
-          - "{{ magnitude_render_device.stat.gid }}"
+        # group_add:
+        #   - "{{ magnitude_render_device.stat.gid }}"
         # device_requests:
         #   - driver: nvidia
         #     count: -1
