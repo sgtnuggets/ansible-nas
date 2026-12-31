@@ -112,7 +112,8 @@ jobs:
           lastfm_secret=$LASTFM_SECRET \
           lz_token=$LZ_TOKEN \
           slskd_passsword=$SLSKD_PASSWORD \
-          plex_token=$PLEX_TOKEN"
+          plex_token=$PLEX_TOKEN \
+          magnitude_network_key=$MAGNITUDE_NETWORK_KEY"
         env: # Or as an environment variable
           PASSWORD: ${{ secrets.SYSTEM_PASSWORD }}
           HASSPASS: ${{ secrets.STATS_HASS_LONG_LIVED_ACCESS_TOKEN }}
@@ -129,3 +130,4 @@ jobs:
           LZ_TOKEN: ${{ secrets.LZ_TOKEN }}
           SLSKD_PASSWORD: ${{ secrets.SLSKD_PASSWORD }}
           PLEX_TOKEN: ${{ secrets.PLEX_TOKEN }}
+          MAGNITUDE_NETWORK_KEY: ${{ secrets.MAGNITUDE_NETWORK_KEY }}

@@ -1,0 +1,13 @@
+---
+magnitude_enabled: false
+
+# Host cache used by llama.cpp
+magnitude_llama_cache_directory: "/mnt/c/Program Files/llama"
+
+# Container
+magnitude_container_name: "magnitude"
+magnitude_image_name: "magnitudedev/magnitude"
+magnitude_image_version: "latest"
+magnitude_port: "10100"
+# magnitude_network_key: "xxx"
+magnitude_allowed_hosts: "streamweaver,192.168.1.5"

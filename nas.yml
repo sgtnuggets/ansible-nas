@@ -262,6 +262,10 @@
       tags:
         - llm
 
+    - role: magnitude
+      tags:
+        - magnitude
+
     # - role: mealie
     #   tags:
     #     - mealie

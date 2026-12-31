@@ -1,0 +1,50 @@
+---
+- name: Start Magnitude
+  block:
+    # - name: Create Magnitude llama.cpp cache directory
+    #   ansible.builtin.file:
+    #     path: "{{ magnitude_llama_cache_directory }}"
+    #     state: directory
+
+    - name: Inspect Magnitude render device
+      ansible.builtin.stat:
+        path: /dev/dri/renderD128
+      register: magnitude_render_device
+
+    - name: Require Magnitude render device
+      ansible.builtin.assert:
+        that:
+          - magnitude_render_device.stat.exists
+        fail_msg: /dev/dri/renderD128 is required for Magnitude
+
+    - name: Deploy Magnitude Docker Container
+      community.docker.docker_container:
+        name: "{{ magnitude_container_name }}"
+        image: "{{ magnitude_image_name }}:{{ magnitude_image_version }}"
+        pull: true
+        devices:
+          - /dev/dri
+        group_add:
+          - "{{ magnitude_render_device.stat.gid }}"
+        # device_requests:
+        #   - driver: nvidia
+        #     count: -1
+        #     capabilities:
+        #       - [gpu]
+        volumes:
+          # - "{{ magnitude_llama_cache_directory }}:/data/.cache/llama.cpp"
+          - "{{ magnitude_container_name }}:/data"
+          - "{{ docker_home }}/containerhosts/hosts:/etc/hosts:ro"
+        ports:
+          - "{{ magnitude_port }}:10100"
+        env:
+          MAGNITUDE_NETWORK_KEY: "{{ magnitude_network_key }}"
+          MAGNITUDE_ALLOWED_HOSTS: "{{ magnitude_allowed_hosts }}"
+        restart_policy: unless-stopped
+  when: magnitude_enabled is true
+
+- name: Stop Magnitude
+  community.docker.docker_container:
+    name: "{{ magnitude_container_name }}"
+    state: absent
+  when: magnitude_enabled is false
