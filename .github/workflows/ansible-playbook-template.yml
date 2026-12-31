@@ -57,6 +57,8 @@ on:
         required: false
       HASS_TOKEN_WYOMING:
         required: false
+      MAGNITUDE_NETWORK_KEY:
+        required: false
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
